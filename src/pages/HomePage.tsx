@@ -122,7 +122,7 @@ export function HomePage() {
           {[
             {
               title: 'Nursery School',
-              meta: 'Creche · Nursery 1–2 · Kindergarten',
+              meta: 'Pre-Nursery · Nursery 1–3',
               image: SCHOOL_IMAGES.nurseryClassroom,
               alt: 'Nigerian nursery pupils learning with wooden Montessori blocks alongside their teacher',
               summary:
@@ -132,7 +132,7 @@ export function HomePage() {
             },
             {
               title: 'Primary School',
-              meta: 'Primary 1 – Primary 6 · Basic Education',
+              meta: 'Primary 1 – Primary 5',
               image: SCHOOL_IMAGES.primaryScience,
               alt: 'Primary school pupils examining plant specimens through a microscope with their teacher',
               summary:
