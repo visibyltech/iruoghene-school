@@ -7,6 +7,12 @@
 }
 
 /* Keep every route and section aligned to the actual mobile viewport. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html,
 body,
 #root {
@@ -18,7 +24,13 @@ body,
 
 body {
   min-width: 320px;
-  overflow-x: hidden;
+  width: 100%;
+  overflow-x: clip;
+}
+
+#root {
+  width: 100%;
+  overflow-x: clip;
 }
 
 #root,
