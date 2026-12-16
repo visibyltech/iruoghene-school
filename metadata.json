@@ -1,0 +1,6 @@
+{
+  "name": "Irugene Demonstration School",
+  "description": "Official website, online admissions portal, school gallery, and administration dashboard for Irugene Demonstration School — In God We Grow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

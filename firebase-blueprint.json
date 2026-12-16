@@ -1,0 +1,351 @@
+{
+  "entities": {
+    "SchoolSettings": {
+      "title": "SchoolSettings",
+      "description": "Official school profile, contact information, academic session, and admission fee configuration.",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "motto": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 60 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "admissionsEmail": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "officeHours": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "admissionFeeNgn": { "type": "number" },
+        "academicSession": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "bankName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "accountName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "accountNumber": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "schoolName",
+        "motto",
+        "address",
+        "phone",
+        "email",
+        "admissionsEmail",
+        "officeHours",
+        "admissionFeeNgn",
+        "academicSession",
+        "bankName",
+        "accountName",
+        "accountNumber",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "GalleryPhoto": {
+      "title": "GalleryPhoto",
+      "description": "Categorized school gallery photograph with caption and event description.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "caption": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Arts and Crafts",
+            "Exhibitions",
+            "Excursions",
+            "Cultural Activities",
+            "Sports and Games",
+            "Classroom Activities",
+            "Graduation Ceremonies",
+            "School Events"
+          ]
+        },
+        "imageUrl": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "eventDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "caption",
+        "category",
+        "imageUrl",
+        "eventDate",
+        "isDemo",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NewsArticle": {
+      "title": "NewsArticle",
+      "description": "School news, announcements, and calendar events.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 360 },
+        "body": { "type": "string", "minLength": 10, "maxLength": 5000 },
+        "category": {
+          "type": "string",
+          "enum": ["Announcement", "Academic", "Event", "Sports", "Admissions"]
+        },
+        "eventDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "coverImageUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "summary",
+        "body",
+        "category",
+        "eventDate",
+        "coverImageUrl",
+        "published",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdmissionApplication": {
+      "title": "AdmissionApplication",
+      "description": "Full online student admission application containing parent/guardian and student PII and documents.",
+      "type": "object",
+      "properties": {
+        "referenceCode": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 32,
+          "pattern": "^IDS-[0-9]{4}-[A-Z0-9]{5,8}$"
+        },
+        "section": {
+          "type": "string",
+          "enum": ["Nursery School", "Primary School", "Secondary School"]
+        },
+        "classApplyingFor": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "academicSession": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "studentFirstName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "studentLastName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "studentMiddleName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "dateOfBirth": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "gender": { "type": "string", "enum": ["Male", "Female"] },
+        "nationality": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "stateOfOrigin": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "previousSchool": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "medicalNotes": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "parentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "parentRelationship": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "parentEmail": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "parentPhone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "homeAddress": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "passportPhotoUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "birthCertUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "reportCardUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "feeAmountNgn": { "type": "number" },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid", "pending_verification", "paid"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["none", "paystack", "bank_transfer"]
+        },
+        "paymentReference": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "paymentReceiptUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "reviewStatus": {
+          "type": "string",
+          "enum": ["submitted", "under_review", "interview_scheduled", "admitted", "waitlisted"]
+        },
+        "adminNotes": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "applicantUid": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceCode",
+        "section",
+        "classApplyingFor",
+        "academicSession",
+        "studentFirstName",
+        "studentLastName",
+        "studentMiddleName",
+        "dateOfBirth",
+        "gender",
+        "nationality",
+        "stateOfOrigin",
+        "previousSchool",
+        "medicalNotes",
+        "parentName",
+        "parentRelationship",
+        "parentEmail",
+        "parentPhone",
+        "homeAddress",
+        "passportPhotoUrl",
+        "birthCertUrl",
+        "reportCardUrl",
+        "feeAmountNgn",
+        "paymentStatus",
+        "paymentMethod",
+        "paymentReference",
+        "paymentReceiptUrl",
+        "reviewStatus",
+        "adminNotes",
+        "applicantUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdmissionStatus": {
+      "title": "AdmissionStatus",
+      "description": "PII-isolated admission status lookup record keyed by reference code.",
+      "type": "object",
+      "properties": {
+        "referenceCode": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 32,
+          "pattern": "^IDS-[0-9]{4}-[A-Z0-9]{5,8}$"
+        },
+        "applicationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "section": {
+          "type": "string",
+          "enum": ["Nursery School", "Primary School", "Secondary School"]
+        },
+        "classApplyingFor": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "academicSession": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "studentInitials": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "feeAmountNgn": { "type": "number" },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid", "pending_verification", "paid"]
+        },
+        "reviewStatus": {
+          "type": "string",
+          "enum": ["submitted", "under_review", "interview_scheduled", "admitted", "waitlisted"]
+        },
+        "statusNote": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceCode",
+        "applicationId",
+        "section",
+        "classApplyingFor",
+        "academicSession",
+        "studentInitials",
+        "feeAmountNgn",
+        "paymentStatus",
+        "reviewStatus",
+        "statusNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentSubmission": {
+      "title": "PaymentSubmission",
+      "description": "Payment reference or bank transfer receipt submitted by parent for verification.",
+      "type": "object",
+      "properties": {
+        "referenceCode": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 32,
+          "pattern": "^IDS-[0-9]{4}-[A-Z0-9]{5,8}$"
+        },
+        "applicationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "paymentMethod": { "type": "string", "enum": ["paystack", "bank_transfer"] },
+        "paymentReference": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "amountNgn": { "type": "number" },
+        "receiptUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "payerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "verificationState": {
+          "type": "string",
+          "enum": ["pending_verification", "verified", "rejected"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceCode",
+        "applicationId",
+        "paymentMethod",
+        "paymentReference",
+        "amountNgn",
+        "receiptUrl",
+        "payerName",
+        "verificationState",
+        "createdAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Inquiry submitted via Contact Us page.",
+      "type": "object",
+      "properties": {
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "senderEmail": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "senderPhone": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "read", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "senderName",
+        "senderEmail",
+        "senderPhone",
+        "subject",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized school administrator profile.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "bursar", "registrar"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/school_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SchoolSettings" },
+      "description": "Publicly readable school profile and contact configuration, writable only by administrators."
+    },
+    "/gallery_photos/{photoId}": {
+      "schema": { "$ref": "#/entities/GalleryPhoto" },
+      "description": "Categorized school photography gallery items managed by school administrators."
+    },
+    "/news_events/{articleId}": {
+      "schema": { "$ref": "#/entities/NewsArticle" },
+      "description": "School news articles and upcoming events; public reads restricted to published items."
+    },
+    "/admissions/{applicationId}": {
+      "schema": { "$ref": "#/entities/AdmissionApplication" },
+      "description": "Full admission applications with PII; publicly creatable in unpaid/submitted state, readable/manageable only by admins or the authenticated applicant."
+    },
+    "/admission_status/{referenceCode}": {
+      "schema": { "$ref": "#/entities/AdmissionStatus" },
+      "description": "PII-free admission status lookup records keyed by exact referenceCode; list queries forbidden."
+    },
+    "/payment_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/PaymentSubmission" },
+      "description": "Payment verification evidence submitted for admission applications; readable and verifiable only by admins."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form inquiries; publicly creatable, readable and manageable only by admins."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "School administrator role records."
+    }
+  }
+}

@@ -1,0 +1,392 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Connection health check document (non-sensitive ping)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'usitakatelvin@gmail.com'
+      );
+    }
+
+    function isValidSchoolSettings(data) {
+      return data.keys().hasAll([
+          'schoolName', 'motto', 'address', 'phone', 'email', 'admissionsEmail',
+          'officeHours', 'admissionFeeNgn', 'academicSession', 'bankName',
+          'accountName', 'accountNumber', 'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'schoolName', 'motto', 'address', 'phone', 'email', 'admissionsEmail',
+          'officeHours', 'admissionFeeNgn', 'academicSession', 'bankName',
+          'accountName', 'accountNumber', 'updatedBy', 'updatedAt'
+        ])
+        && data.schoolName is string && data.schoolName.size() >= 3 && data.schoolName.size() <= 120
+        && data.motto is string && data.motto.size() >= 3 && data.motto.size() <= 100
+        && data.address is string && data.address.size() >= 5 && data.address.size() <= 300
+        && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 60
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 120
+        && data.admissionsEmail is string && data.admissionsEmail.size() >= 5 && data.admissionsEmail.size() <= 120
+        && data.officeHours is string && data.officeHours.size() >= 5 && data.officeHours.size() <= 120
+        && data.admissionFeeNgn is number && data.admissionFeeNgn >= 0 && data.admissionFeeNgn <= 1000000
+        && data.academicSession is string && data.academicSession.size() >= 4 && data.academicSession.size() <= 40
+        && data.bankName is string && data.bankName.size() >= 2 && data.bankName.size() <= 100
+        && data.accountName is string && data.accountName.size() >= 2 && data.accountName.size() <= 120
+        && data.accountNumber is string && data.accountNumber.size() >= 5 && data.accountNumber.size() <= 30
+        && data.updatedBy is string && data.updatedBy == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
+    function isValidGalleryCategory(category) {
+      return category in [
+        'Arts and Crafts',
+        'Exhibitions',
+        'Excursions',
+        'Cultural Activities',
+        'Sports and Games',
+        'Classroom Activities',
+        'Graduation Ceremonies',
+        'School Events'
+      ];
+    }
+
+    function isValidGalleryPhoto(data, isCreate) {
+      return data.keys().hasAll([
+          'title', 'caption', 'category', 'imageUrl', 'eventDate',
+          'isDemo', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'caption', 'category', 'imageUrl', 'eventDate',
+          'isDemo', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 120
+        && data.caption is string && data.caption.size() >= 2 && data.caption.size() <= 500
+        && data.category is string && isValidGalleryCategory(data.category)
+        && data.imageUrl is string && data.imageUrl.size() >= 5 && data.imageUrl.size() <= 500
+        && data.eventDate is string && data.eventDate.size() >= 4 && data.eventDate.size() <= 40
+        && data.isDemo is bool
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128
+        && (!isCreate || (data.createdBy == request.auth.uid && data.createdAt == request.time))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidNewsArticle(data, isCreate) {
+      return data.keys().hasAll([
+          'title', 'summary', 'body', 'category', 'eventDate',
+          'coverImageUrl', 'published', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'summary', 'body', 'category', 'eventDate',
+          'coverImageUrl', 'published', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 160
+        && data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 360
+        && data.body is string && data.body.size() >= 10 && data.body.size() <= 5000
+        && data.category is string && data.category in ['Announcement', 'Academic', 'Event', 'Sports', 'Admissions']
+        && data.eventDate is string && data.eventDate.size() >= 4 && data.eventDate.size() <= 40
+        && data.coverImageUrl is string && data.coverImageUrl.size() <= 500
+        && data.published is bool
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128
+        && (!isCreate || (data.createdBy == request.auth.uid && data.createdAt == request.time))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAdmissionData(data) {
+      return data.keys().hasAll([
+          'referenceCode', 'section', 'classApplyingFor', 'academicSession',
+          'studentFirstName', 'studentLastName', 'studentMiddleName',
+          'dateOfBirth', 'gender', 'nationality', 'stateOfOrigin',
+          'previousSchool', 'medicalNotes', 'parentName', 'parentRelationship',
+          'parentEmail', 'parentPhone', 'homeAddress', 'passportPhotoUrl',
+          'birthCertUrl', 'reportCardUrl', 'feeAmountNgn', 'paymentStatus',
+          'paymentMethod', 'paymentReference', 'paymentReceiptUrl',
+          'reviewStatus', 'adminNotes', 'applicantUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'referenceCode', 'section', 'classApplyingFor', 'academicSession',
+          'studentFirstName', 'studentLastName', 'studentMiddleName',
+          'dateOfBirth', 'gender', 'nationality', 'stateOfOrigin',
+          'previousSchool', 'medicalNotes', 'parentName', 'parentRelationship',
+          'parentEmail', 'parentPhone', 'homeAddress', 'passportPhotoUrl',
+          'birthCertUrl', 'reportCardUrl', 'feeAmountNgn', 'paymentStatus',
+          'paymentMethod', 'paymentReference', 'paymentReceiptUrl',
+          'reviewStatus', 'adminNotes', 'applicantUid', 'createdAt', 'updatedAt'
+        ])
+        && data.referenceCode is string && data.referenceCode.size() >= 10 && data.referenceCode.size() <= 32
+        && data.referenceCode.matches('^IDS-[0-9]{4}-[A-Z0-9]{5,8}$')
+        && data.section is string && data.section in ['Nursery School', 'Primary School', 'Secondary School']
+        && data.classApplyingFor is string && data.classApplyingFor.size() >= 2 && data.classApplyingFor.size() <= 60
+        && data.academicSession is string && data.academicSession.size() >= 4 && data.academicSession.size() <= 30
+        && data.studentFirstName is string && data.studentFirstName.size() >= 1 && data.studentFirstName.size() <= 80
+        && data.studentLastName is string && data.studentLastName.size() >= 1 && data.studentLastName.size() <= 80
+        && data.studentMiddleName is string && data.studentMiddleName.size() <= 80
+        && data.dateOfBirth is string && data.dateOfBirth.size() >= 4 && data.dateOfBirth.size() <= 20
+        && data.gender is string && data.gender in ['Male', 'Female']
+        && data.nationality is string && data.nationality.size() >= 2 && data.nationality.size() <= 60
+        && data.stateOfOrigin is string && data.stateOfOrigin.size() >= 2 && data.stateOfOrigin.size() <= 60
+        && data.previousSchool is string && data.previousSchool.size() <= 160
+        && data.medicalNotes is string && data.medicalNotes.size() <= 500
+        && data.parentName is string && data.parentName.size() >= 2 && data.parentName.size() <= 120
+        && data.parentRelationship is string && data.parentRelationship.size() >= 2 && data.parentRelationship.size() <= 40
+        && data.parentEmail is string && data.parentEmail.size() >= 5 && data.parentEmail.size() <= 120
+        && data.parentPhone is string && data.parentPhone.size() >= 6 && data.parentPhone.size() <= 40
+        && data.homeAddress is string && data.homeAddress.size() >= 5 && data.homeAddress.size() <= 300
+        && data.passportPhotoUrl is string && data.passportPhotoUrl.size() <= 500
+        && data.birthCertUrl is string && data.birthCertUrl.size() <= 500
+        && data.reportCardUrl is string && data.reportCardUrl.size() <= 500
+        && data.feeAmountNgn is number && data.feeAmountNgn == 5000
+        && data.paymentStatus is string && data.paymentStatus in ['unpaid', 'pending_verification', 'paid']
+        && data.paymentMethod is string && data.paymentMethod in ['none', 'paystack', 'bank_transfer']
+        && data.paymentReference is string && data.paymentReference.size() <= 120
+        && data.paymentReceiptUrl is string && data.paymentReceiptUrl.size() <= 500
+        && data.reviewStatus is string && data.reviewStatus in ['submitted', 'under_review', 'interview_scheduled', 'admitted', 'waitlisted']
+        && data.adminNotes is string && data.adminNotes.size() <= 1000
+        && data.applicantUid is string && data.applicantUid.size() <= 128
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAdmissionStatusData(data) {
+      return data.keys().hasAll([
+          'referenceCode', 'applicationId', 'section', 'classApplyingFor',
+          'academicSession', 'studentInitials', 'feeAmountNgn',
+          'paymentStatus', 'reviewStatus', 'statusNote', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'referenceCode', 'applicationId', 'section', 'classApplyingFor',
+          'academicSession', 'studentInitials', 'feeAmountNgn',
+          'paymentStatus', 'reviewStatus', 'statusNote', 'createdAt', 'updatedAt'
+        ])
+        && data.referenceCode is string && data.referenceCode.size() >= 10 && data.referenceCode.size() <= 32
+        && data.referenceCode.matches('^IDS-[0-9]{4}-[A-Z0-9]{5,8}$')
+        && isValidId(data.applicationId)
+        && data.section is string && data.section in ['Nursery School', 'Primary School', 'Secondary School']
+        && data.classApplyingFor is string && data.classApplyingFor.size() >= 2 && data.classApplyingFor.size() <= 60
+        && data.academicSession is string && data.academicSession.size() >= 4 && data.academicSession.size() <= 30
+        && data.studentInitials is string && data.studentInitials.size() >= 2 && data.studentInitials.size() <= 16
+        && data.feeAmountNgn is number && data.feeAmountNgn == 5000
+        && data.paymentStatus is string && data.paymentStatus in ['unpaid', 'pending_verification', 'paid']
+        && data.reviewStatus is string && data.reviewStatus in ['submitted', 'under_review', 'interview_scheduled', 'admitted', 'waitlisted']
+        && data.statusNote is string && data.statusNote.size() <= 300
+        && data.updatedAt == request.time;
+    }
+
+    function isValidPaymentSubmission(data) {
+      return data.keys().hasAll([
+          'referenceCode', 'applicationId', 'paymentMethod', 'paymentReference',
+          'amountNgn', 'receiptUrl', 'payerName', 'verificationState', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'referenceCode', 'applicationId', 'paymentMethod', 'paymentReference',
+          'amountNgn', 'receiptUrl', 'payerName', 'verificationState', 'createdAt'
+        ])
+        && data.referenceCode is string && data.referenceCode.size() >= 10 && data.referenceCode.size() <= 32
+        && data.referenceCode.matches('^IDS-[0-9]{4}-[A-Z0-9]{5,8}$')
+        && isValidId(data.applicationId)
+        && data.paymentMethod is string && data.paymentMethod in ['paystack', 'bank_transfer']
+        && data.paymentReference is string && data.paymentReference.size() >= 3 && data.paymentReference.size() <= 120
+        && data.amountNgn is number && data.amountNgn == 5000
+        && data.receiptUrl is string && data.receiptUrl.size() <= 500
+        && data.payerName is string && data.payerName.size() >= 2 && data.payerName.size() <= 120
+        && data.verificationState is string && data.verificationState in ['pending_verification', 'verified', 'rejected'];
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasAll([
+          'senderName', 'senderEmail', 'senderPhone', 'subject', 'message', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'senderName', 'senderEmail', 'senderPhone', 'subject', 'message', 'status', 'createdAt'
+        ])
+        && data.senderName is string && data.senderName.size() >= 2 && data.senderName.size() <= 120
+        && data.senderEmail is string && data.senderEmail.size() >= 5 && data.senderEmail.size() <= 120
+        && data.senderPhone is string && data.senderPhone.size() <= 40
+        && data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 160
+        && data.message is string && data.message.size() >= 5 && data.message.size() <= 2000
+        && data.status is string && data.status in ['new', 'read', 'resolved'];
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'displayName', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'displayName', 'role', 'createdAt'])
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 120
+        && data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 120
+        && data.role is string && data.role in ['admin', 'bursar', 'registrar'];
+    }
+
+    // 1. School Settings
+    match /school_settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if false;
+      allow create: if isValidId(settingId) && isAdmin() && isValidSchoolSettings(incoming());
+      allow update: if isValidId(settingId) && isAdmin() && isValidSchoolSettings(incoming());
+      allow delete: if false;
+    }
+
+    // 2. School Gallery Photos (Public showcase, admin managed)
+    match /gallery_photos/{photoId} {
+      allow get: if isValidId(photoId);
+      allow list: if resource.data.category is string;
+      allow create: if isValidId(photoId) && isAdmin() && isValidGalleryPhoto(incoming(), true);
+      allow update: if isValidId(photoId) && isAdmin()
+        && isValidGalleryPhoto(incoming(), false)
+        && incoming().createdAt == existing().createdAt
+        && incoming().createdBy == existing().createdBy
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'caption', 'category', 'imageUrl', 'eventDate', 'isDemo', 'updatedAt'
+        ]);
+      allow delete: if isValidId(photoId) && isAdmin();
+    }
+
+    // 3. News and Events (Public reads restricted to published == true)
+    match /news_events/{articleId} {
+      allow get: if isValidId(articleId) && (resource.data.published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isValidId(articleId) && isAdmin() && isValidNewsArticle(incoming(), true);
+      allow update: if isValidId(articleId) && isAdmin()
+        && isValidNewsArticle(incoming(), false)
+        && incoming().createdAt == existing().createdAt
+        && incoming().createdBy == existing().createdBy
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'summary', 'body', 'category', 'eventDate',
+          'coverImageUrl', 'published', 'updatedAt'
+        ]);
+      allow delete: if isValidId(articleId) && isAdmin();
+    }
+
+    // 4. Admission Applications (PII protected; public create in initial state)
+    match /admissions/{applicationId} {
+      allow get: if isValidId(applicationId) && (
+        isAdmin() || (isSignedIn() && resource.data.applicantUid == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isSignedIn() && resource.data.applicantUid == request.auth.uid);
+      allow create: if isValidId(applicationId)
+        && isValidAdmissionData(incoming())
+        && incoming().paymentStatus == 'unpaid'
+        && incoming().paymentMethod == 'none'
+        && incoming().paymentReference == ''
+        && incoming().paymentReceiptUrl == ''
+        && incoming().reviewStatus == 'submitted'
+        && incoming().adminNotes == ''
+        && incoming().createdAt == request.time
+        && ((isSignedIn() && incoming().applicantUid == request.auth.uid) || (!isSignedIn() && incoming().applicantUid == ''))
+        && existsAfter(/databases/$(database)/documents/admission_status/$(incoming().referenceCode));
+      allow update: if isValidId(applicationId)
+        && isValidAdmissionData(incoming())
+        && incoming().referenceCode == existing().referenceCode
+        && incoming().applicantUid == existing().applicantUid
+        && incoming().createdAt == existing().createdAt
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'paymentStatus', 'paymentMethod', 'paymentReference', 'paymentReceiptUrl',
+            'reviewStatus', 'adminNotes', 'updatedAt'
+          ])) ||
+          (isSignedIn() && existing().applicantUid == request.auth.uid
+            && existing().paymentStatus == 'unpaid'
+            && incoming().paymentStatus == 'pending_verification'
+            && incoming().reviewStatus == existing().reviewStatus
+            && incoming().adminNotes == existing().adminNotes
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'paymentStatus', 'paymentMethod', 'paymentReference', 'paymentReceiptUrl', 'updatedAt'
+            ]))
+        );
+      allow delete: if isValidId(applicationId) && isAdmin();
+    }
+
+    // 5. Admission Status (PII-free lookup by exact referenceCode; list disabled)
+    match /admission_status/{referenceCode} {
+      allow get: if isValidId(referenceCode);
+      allow list: if false;
+      allow create: if isValidId(referenceCode)
+        && isValidAdmissionStatusData(incoming())
+        && incoming().referenceCode == referenceCode
+        && incoming().paymentStatus == 'unpaid'
+        && incoming().reviewStatus == 'submitted'
+        && incoming().createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/admissions/$(incoming().applicationId));
+      allow update: if isValidId(referenceCode)
+        && isAdmin()
+        && isValidAdmissionStatusData(incoming())
+        && incoming().referenceCode == existing().referenceCode
+        && incoming().applicationId == existing().applicationId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'paymentStatus', 'reviewStatus', 'statusNote', 'updatedAt'
+        ]);
+      allow delete: if isValidId(referenceCode) && isAdmin();
+    }
+
+    // 6. Payment Submissions (Parents submit receipt/ref; Admins verify)
+    match /payment_submissions/{submissionId} {
+      allow get: if isValidId(submissionId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(submissionId)
+        && isValidPaymentSubmission(incoming())
+        && incoming().verificationState == 'pending_verification'
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/admissions/$(incoming().applicationId));
+      allow update: if isValidId(submissionId)
+        && isAdmin()
+        && isValidPaymentSubmission(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().applicationId == existing().applicationId
+        && incoming().referenceCode == existing().referenceCode
+        && incoming().diff(existing()).affectedKeys().hasOnly(['verificationState']);
+      allow delete: if isValidId(submissionId) && isAdmin();
+    }
+
+    // 7. Contact Messages (Public create, Admin read/manage)
+    match /contact_messages/{messageId} {
+      allow get: if isValidId(messageId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(messageId)
+        && isValidContactMessage(incoming())
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(messageId)
+        && isAdmin()
+        && isValidContactMessage(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(messageId) && isAdmin();
+    }
+
+    // 8. Admin Users
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isAdmin() || (isSignedIn() && request.auth.uid == uid));
+      allow list: if isAdmin();
+      allow create: if isValidId(uid) && isAdmin() && isValidAdminUser(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(uid) && isAdmin() && isValidAdminUser(incoming()) && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role']);
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+  }
+}
