@@ -2,16 +2,19 @@ import type { GalleryPhoto, NewsArticle, SchoolSettings } from '../types/school'
 
 export const SCHOOL_LOGO_URL = '/assets/aistudio/IMG-20261215-WA0012_c7a9d593.jpg';
 
+// Real photographs from publicly viewable Nigerian school/education websites.
+// These are illustrative portfolio images, NOT photographs of Irugene Demonstration School.
+// Replace them with school-owned photographs after the school supplies approved images.
 export const SCHOOL_IMAGES = {
-  heroCampus: '/src/assets/images/hero_nigerian_campus_1797422494522.jpg',
-  nurseryClassroom: '/src/assets/images/nursery_classroom_learning_1797422494181.jpg',
-  primaryScience: '/src/assets/images/primary_science_exhibition_1797422496365.jpg',
-  secondaryStem: '/src/assets/images/secondary_stem_lab_1797422495156.jpg',
-  culturalDay: '/src/assets/images/cultural_day_celebration_1797422494971.jpg',
-  interhouseSports: '/src/assets/images/interhouse_sports_field_1797422495449.jpg',
-  demoArtsCrafts: '/assets/demo_arts_crafts.svg',
-  demoExcursions: '/assets/demo_excursions.svg',
-  demoGraduation: '/assets/demo_graduation.svg',
+  heroCampus: 'https://www.eustonschools.com/assets/images/DSC_4529.JPG?v=ac0d479765',
+  nurseryClassroom: 'https://www.edusko.com/_next/image?q=75&url=https%3A%2F%2Fedusko-dev-bucket.s3.eu-north-1.amazonaws.com%2F16387859018453t_E435YUDPdKAZR0NeQFQYQ0QhHDzsx.png&w=3840',
+  primaryScience: 'https://cdn.legit.ng/images/1120/vllkyt76q4fjmaov1.jpeg?v=1',
+  secondaryStem: 'https://www.theafricanchurchmodelcollege.org/Image/02996.png',
+  culturalDay: 'https://assets.zyrosite.com/cdn-cgi/image/format%3Dauto%2Cw%3D768%2Ch%3D431%2Cfit%3Dcrop/o8ezD4YPOh3dgLGr/whatsapp-image-2026-06-05-at-05.27.36-QEnXUVWvoRCoeQg6.jpeg',
+  interhouseSports: 'https://lakelandschoolng.com/img/photo/93ab88c188d9c829307c0780782cf0.jpg',
+  demoArtsCrafts: 'https://www.crownimperialschools.com.ng/images/gallery-14.jpg',
+  demoExcursions: 'https://www.louisvillemokola.com.ng/colour.jpeg',
+  demoGraduation: 'https://kingsmeadschools.org.ng/img/homepage_5.jpg',
 } as const;
 
 export const DEFAULT_SCHOOL_SETTINGS: SchoolSettings = {
