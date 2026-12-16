@@ -2,17 +2,17 @@ import type { GalleryPhoto, NewsArticle, SchoolSettings } from '../types/school'
 
 export const SCHOOL_LOGO_URL = '/assets/aistudio/IMG-20261215-WA0012_c7a9d593.jpg';
 
-// Original photographs supplied by Iruoghene Demonstration School.
+// Illustrative Nigerian education photographs; retain until selectively replaced with school-owned images.
 export const SCHOOL_IMAGES = {
-  heroCampus: '/images/iruoghene/school-community.jpg',
-  nurseryClassroom: '/images/iruoghene/award-ceremony-1.jpg',
-  primaryScience: '/images/iruoghene/pupils-sports-ground.jpg',
-  secondaryStem: '/images/iruoghene/young-champion-yellow.jpg',
-  culturalDay: '/images/iruoghene/champion-white-1.jpg',
-  interhouseSports: '/images/iruoghene/champion-white-2.jpg',
-  demoArtsCrafts: '/images/iruoghene/award-ceremony-girl.jpg',
-  demoExcursions: '/images/iruoghene/award-ceremony-boy.jpg',
-  demoGraduation: '/images/iruoghene/award-ceremony-yellow.jpg',
+  heroCampus: 'https://www.eustonschools.com/assets/images/DSC_4529.JPG?v=ac0d479765',
+  nurseryClassroom: 'https://www.edusko.com/_next/image?q=75&url=https%3A%2F%2Fedusko-dev-bucket.s3.eu-north-1.amazonaws.com%2F16387859018453t_E435YUDPdKAZR0NeQFQYQ0QhHDzsx.png&w=3840',
+  primaryScience: 'https://cdn.legit.ng/images/1120/vllkyt76q4fjmaov1.jpeg?v=1',
+  secondaryStem: 'https://www.theafricanchurchmodelcollege.org/Image/02996.png',
+  culturalDay: 'https://assets.zyrosite.com/cdn-cgi/image/format%3Dauto%2Cw%3D768%2Ch%3D431%2Cfit%3Dcrop/o8ezD4YPOh3dgLGr/whatsapp-image-2026-06-05-at-05.27.36-QEnXUVWvoRCoeQg6.jpeg',
+  interhouseSports: 'https://lakelandschoolng.com/img/photo/93ab88c188d9c829307c0780782cf0.jpg',
+  demoArtsCrafts: 'https://www.crownimperialschools.com.ng/images/gallery-14.jpg',
+  demoExcursions: 'https://www.louisvillemokola.com.ng/colour.jpeg',
+  demoGraduation: 'https://kingsmeadschools.org.ng/img/homepage_5.jpg',
 } as const;
 
 export const DEFAULT_SCHOOL_SETTINGS: SchoolSettings = {
@@ -32,16 +32,15 @@ export const DEFAULT_SCHOOL_SETTINGS: SchoolSettings = {
 };
 
 export const DEMO_GALLERY_ITEMS: GalleryPhoto[] = [
-  { id: 'iruoghene-school-community', title: 'Our School Community', caption: 'Pupils gathered together on campus.', category: 'School Events', imageUrl: SCHOOL_IMAGES.heroCampus, eventDate: '2026-12-16', isDemo: false, createdBy: 'school' },
-  { id: 'iruoghene-award-ceremony-1', title: 'Celebrating Our Pupils', caption: 'A school award presentation celebrating participation and achievement.', category: 'Exhibitions', imageUrl: SCHOOL_IMAGES.nurseryClassroom, eventDate: '2026-12-16', isDemo: false, createdBy: 'school' },
-  { id: 'iruoghene-sports-ground', title: 'Pupils at the Sports Fiesta', caption: 'Our pupils taking part in an inter-school sporting event.', category: 'Sports and Games', imageUrl: SCHOOL_IMAGES.primaryScience, eventDate: '2026-12-16', isDemo: false, createdBy: 'school' },
-  { id: 'iruoghene-yellow-champion', title: 'A Proud Sporting Achievement', caption: 'A young athlete proudly displays his medal.', category: 'Sports and Games', imageUrl: SCHOOL_IMAGES.secondaryStem, eventDate: '2026-12-16', isDemo: false, createdBy: 'school' },
-  { id: 'iruoghene-white-champion-1', title: 'Celebrating Sporting Excellence', caption: 'A pupil recognised for sporting achievement.', category: 'Sports and Games', imageUrl: SCHOOL_IMAGES.culturalDay, eventDate: '2026-12-16', isDemo: false, createdBy: 'school' },
-  { id: 'iruoghene-white-champion-2', title: 'Pupil Achievement', caption: 'A proud moment at the school sports event.', category: 'Sports and Games', imageUrl: SCHOOL_IMAGES.interhouseSports, eventDate: '2026-12-16', isDemo: false, createdBy: 'school' },
-  { id: 'iruoghene-award-girl', title: 'Recognising Young Talent', caption: 'A pupil receives recognition during a school ceremony.', category: 'School Events', imageUrl: SCHOOL_IMAGES.demoArtsCrafts, eventDate: '2026-12-16', isDemo: false, createdBy: 'school' },
-  { id: 'iruoghene-award-boy', title: 'A Moment to Remember', caption: 'A pupil is celebrated during an award presentation.', category: 'School Events', imageUrl: SCHOOL_IMAGES.demoExcursions, eventDate: '2026-12-16', isDemo: false, createdBy: 'school' },
-  { id: 'iruoghene-award-yellow', title: 'Proud of Our Pupils', caption: 'Celebrating effort and participation.', category: 'Sports and Games', imageUrl: SCHOOL_IMAGES.demoGraduation, eventDate: '2026-12-16', isDemo: false, createdBy: 'school' },
-  { id: 'iruoghene-graduation-award', title: 'Graduation and Recognition', caption: 'A student celebrates an important academic milestone.', category: 'Graduation Ceremonies', imageUrl: '/images/iruoghene/graduation-recognition.jpg', eventDate: '2026-12-16', isDemo: false, createdBy: 'school' },
+  { id: 'demo-classroom-nursery', title: 'Early Years Classroom Activities', caption: 'Illustrative education photograph. This is not a photograph of Iruoghene Demonstration School.', category: 'Classroom Activities', imageUrl: SCHOOL_IMAGES.nurseryClassroom, eventDate: '2026-10-14', isDemo: true, createdBy: 'demo' },
+  { id: 'demo-exhibition-primary', title: 'Primary Science Exhibition', caption: 'Illustrative education photograph. This is not a photograph of Iruoghene Demonstration School.', category: 'Exhibitions', imageUrl: SCHOOL_IMAGES.primaryScience, eventDate: '2026-11-04', isDemo: true, createdBy: 'demo' },
+  { id: 'demo-classroom-secondary', title: 'Secondary Practical Learning', caption: 'Illustrative education photograph. This is not a photograph of Iruoghene Demonstration School.', category: 'Classroom Activities', imageUrl: SCHOOL_IMAGES.secondaryStem, eventDate: '2026-11-12', isDemo: true, createdBy: 'demo' },
+  { id: 'demo-cultural-day', title: 'Cultural Activities', caption: 'Illustrative education photograph. This is not a photograph of Iruoghene Demonstration School.', category: 'Cultural Activities', imageUrl: SCHOOL_IMAGES.culturalDay, eventDate: '2026-10-01', isDemo: true, createdBy: 'demo' },
+  { id: 'demo-sports-interhouse', title: 'Sports and Games', caption: 'Illustrative education photograph. This is not a photograph of Iruoghene Demonstration School.', category: 'Sports and Games', imageUrl: SCHOOL_IMAGES.interhouseSports, eventDate: '2026-03-18', isDemo: true, createdBy: 'demo' },
+  { id: 'demo-school-events', title: 'School Events', caption: 'Illustrative education photograph. This is not a photograph of Iruoghene Demonstration School.', category: 'School Events', imageUrl: SCHOOL_IMAGES.heroCampus, eventDate: '2026-09-09', isDemo: true, createdBy: 'demo' },
+  { id: 'demo-arts-crafts', title: 'Arts and Crafts', caption: 'Illustrative education photograph. Replace with an approved school photograph.', category: 'Arts and Crafts', imageUrl: SCHOOL_IMAGES.demoArtsCrafts, eventDate: '2026-11-20', isDemo: true, createdBy: 'demo' },
+  { id: 'demo-excursions', title: 'Educational Excursions', caption: 'Illustrative education photograph. Replace with an approved school photograph.', category: 'Excursions', imageUrl: SCHOOL_IMAGES.demoExcursions, eventDate: '2026-06-11', isDemo: true, createdBy: 'demo' },
+  { id: 'demo-graduation', title: 'Graduation Ceremonies', caption: 'Illustrative education photograph. Replace with an approved school photograph.', category: 'Graduation Ceremonies', imageUrl: SCHOOL_IMAGES.demoGraduation, eventDate: '2026-07-24', isDemo: true, createdBy: 'demo' },
 ];
 
 export const DEMO_NEWS_ITEMS: NewsArticle[] = [
