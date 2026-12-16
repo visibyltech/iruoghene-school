@@ -58,13 +58,16 @@ export function AdminPage() {
     authReady,
     isAdmin,
     adminCheckLoading,
-    signInWithGoogle,
+    signInWithEmail,
     signOutUser,
     settings,
   } = useSchool();
 
   const [activeTab, setActiveTab] = useState<AdminTab>('admissions');
   const [authError, setAuthError] = useState('');
+  const [loginEmail, setLoginEmail] = useState('iruoghenedemonstrationschool@gmail.com');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [signingIn, setSigningIn] = useState(false);
 
   if (!authReady || adminCheckLoading) {
     return (
@@ -90,29 +93,45 @@ export function AdminPage() {
             School Administrator Portal
           </h1>
           <p className="text-sm text-[#33473A] leading-relaxed mb-6">
-            Sign in with your authorized school administrator Google account to manage gallery photographs, publish news, review admissions, verify fees, and update school details.
+            Sign in with your authorized school administrator email and password to manage gallery photographs, publish news, review admissions, verify fees, and update school details.
           </p>
           {authError && (
             <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
               {authError}
             </p>
           )}
-          <button
-            type="button"
-            onClick={async () => {
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
               setAuthError('');
+              setSigningIn(true);
               try {
-                await signInWithGoogle();
+                await signInWithEmail(loginEmail, loginPassword);
               } catch (err) {
-                setAuthError(
-                  err instanceof Error ? err.message : 'Unable to complete Google sign-in.',
-                );
+                setAuthError(err instanceof Error ? err.message : 'Unable to sign in.');
+              } finally {
+                setSigningIn(false);
               }
             }}
-            className="w-full py-3 px-5 rounded-lg bg-[#0B3B20] text-white text-sm font-semibold hover:bg-[#15803D] transition-colors cursor-pointer"
+            className="space-y-3 text-left"
           >
-            Sign in with Google
-          </button>
+            <label className="block text-sm font-medium text-[#0B3B20]">
+              Administrator email
+              <input type="email" autoComplete="username" required value={loginEmail}
+                onChange={(e) => setLoginEmail(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-[#D4E2D8] px-3 py-3 text-sm" />
+            </label>
+            <label className="block text-sm font-medium text-[#0B3B20]">
+              Password
+              <input type="password" autoComplete="current-password" required value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-[#D4E2D8] px-3 py-3 text-sm" />
+            </label>
+            <button type="submit" disabled={signingIn}
+              className="w-full py-3 px-5 rounded-lg bg-[#0B3B20] text-white text-sm font-semibold hover:bg-[#15803D] disabled:opacity-60 transition-colors cursor-pointer">
+              {signingIn ? 'Signing in…' : 'Sign in with email'}
+            </button>
+          </form>
         </div>
       </div>
     );
