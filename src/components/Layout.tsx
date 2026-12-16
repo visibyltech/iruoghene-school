@@ -53,7 +53,7 @@ export function Layout() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAF8] text-[#102016]">
+    <div className="w-full min-w-0 max-w-full min-h-screen flex flex-col bg-[#F8FAF8] text-[#102016]">
       {/* Strict 3-Zone Top Bar */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#D4E2D8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
@@ -230,7 +230,7 @@ export function Layout() {
         )}
       </header>
 
-      <main className="flex-1">
+      <main className="w-full min-w-0 flex-1">
         <Outlet />
       </main>
 
