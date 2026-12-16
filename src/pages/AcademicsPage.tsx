@@ -35,10 +35,10 @@ export function AcademicsPage() {
           <div className="bg-white border border-[#D4E2D8] rounded-2xl p-7 flex flex-col">
             <p className="font-mono text-xs text-[#15803D] font-semibold mb-2">STAGE 01</p>
             <h2 className="font-serif text-2xl font-semibold text-[#0B3B20] mb-3">
-              Nursery Foundation
+              Pre-Nursery & Nursery
             </h2>
             <p className="text-sm text-[#33473A] leading-relaxed mb-5 flex-1">
-              Play-based Montessori literacy, Jolly Phonics, concrete number sense, fine-motor art, and gentle social routines for ages 18 months to 5 years.
+              A caring foundation for early learning, language, number awareness, creativity and social development.
             </p>
             <Link
               to="/nursery"
@@ -52,10 +52,10 @@ export function AcademicsPage() {
           <div className="bg-white border border-[#D4E2D8] rounded-2xl p-7 flex flex-col">
             <p className="font-mono text-xs text-[#15803D] font-semibold mb-2">STAGE 02</p>
             <h2 className="font-serif text-2xl font-semibold text-[#0B3B20] mb-3">
-              Primary Basic 1–6
+              Primary 1–5
             </h2>
             <p className="text-sm text-[#33473A] leading-relaxed mb-5 flex-1">
-              Core mastery in English, Mathematics, Verbal &amp; Quantitative Reasoning, Basic Science, ICT, and Christian Studies leading to Common Entrance readiness.
+              Primary 1 to Primary 5, building strong foundations in literacy, numeracy, discovery, creativity and character.
             </p>
             <Link
               to="/primary"
@@ -72,7 +72,7 @@ export function AcademicsPage() {
               Junior &amp; Senior Secondary
             </h2>
             <p className="text-sm text-[#33473A] leading-relaxed mb-5 flex-1">
-              Broad JSS exploratory subjects followed by Senior Secondary Science, Humanities, and Commercial tracks preparing students for BECE, WAEC, NECO, and JAMB.
+              Junior Secondary School (JSS 1–JSS 3) and Senior Secondary School (SS 1–SS 3), supporting students through the secondary years.
             </p>
             <Link
               to="/secondary"
