@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertCircle, CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Clock, Mail, MapPin, Phone, MessageCircle } from 'lucide-react';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { useSchool } from '../context/SchoolContext';
 import { OperationType, db, handleFirestoreError } from '../lib/firebase';
@@ -108,7 +108,8 @@ export function ContactPage() {
                   <Phone className="w-5 h-5 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <p className="font-semibold text-[#0B3B20]">Telephone</p>
-                    <p className="mt-0.5 tabular-nums">{settings.phone}</p>
+                    <a href="tel:+2349022282401" className="mt-0.5 block tabular-nums hover:text-[#15803D]">{settings.phone}</a>
+                    <a href="https://wa.me/2349022282401" target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-2 text-[#15803D] font-semibold"><MessageCircle className="w-4 h-4" /> Chat with us on WhatsApp</a>
                   </div>
                 </div>
 
@@ -116,7 +117,7 @@ export function ContactPage() {
                   <Mail className="w-5 h-5 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <p className="font-semibold text-[#0B3B20]">Official Email &amp; Admissions</p>
-                    <p className="mt-0.5 break-all">{settings.email}</p>
+                    <a href={`mailto:${settings.email}`} className="mt-0.5 block break-all hover:text-[#15803D]">{settings.email}</a>
                     <p className="mt-0.5 break-all text-xs text-[#5C7163]">
                       Admissions: {settings.admissionsEmail}
                     </p>
@@ -128,6 +129,7 @@ export function ContactPage() {
                   <div>
                     <p className="font-semibold text-[#0B3B20]">School Office Hours</p>
                     <p className="mt-0.5">{settings.officeHours}</p>
+                    <p className="mt-1 text-xs text-[#5C7163]">Established September 2015</p>
                   </div>
                 </div>
               </div>
