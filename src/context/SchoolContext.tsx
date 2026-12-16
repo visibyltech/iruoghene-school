@@ -29,7 +29,7 @@ import {
 } from '../lib/firebase';
 import type { GalleryPhoto, NewsArticle, SchoolSettings } from '../types/school';
 
-const BOOTSTRAP_ADMIN_EMAIL = 'usitakatelvin@gmail.com';
+const BOOTSTRAP_ADMIN_EMAIL = 'iruoghenedemonstrationschool@gmail.com';
 
 interface SchoolContextValue {
   settings: SchoolSettings;
