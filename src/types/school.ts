@@ -177,7 +177,7 @@ export const BLUEPRINT_LIMITS = {
 } as const;
 
 export const CLASS_OPTIONS_BY_SECTION: Record<SchoolSection, string[]> = {
-  'Nursery School': ['Creche / Playgroup', 'Nursery 1', 'Nursery 2', 'Kindergarten (KG)'],
-  'Primary School': ['Primary 1', 'Primary 2', 'Primary 3', 'Primary 4', 'Primary 5', 'Primary 6'],
-  'Secondary School': ['JSS 1', 'JSS 2', 'JSS 3', 'SSS 1', 'SSS 2'],
+  'Nursery School': ['Pre-Nursery', 'Nursery 1', 'Nursery 2', 'Nursery 3'],
+  'Primary School': ['Primary 1', 'Primary 2', 'Primary 3', 'Primary 4', 'Primary 5'],
+  'Secondary School': ['JSS 1', 'JSS 2', 'JSS 3', 'SS 1', 'SS 2', 'SS 3'],
 };
