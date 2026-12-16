@@ -230,7 +230,7 @@ export function Layout() {
         )}
       </header>
 
-      <main className="w-full min-w-0 flex-1">
+      <main className="site-main block w-screen min-w-0 max-w-none flex-[1_0_100vw]">
         <Outlet />
       </main>
 
