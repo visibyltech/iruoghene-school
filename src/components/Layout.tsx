@@ -56,19 +56,19 @@ export function Layout() {
     <div className="w-full min-w-0 max-w-full min-h-screen flex flex-col bg-[#F8FAF8] text-[#102016]">
       {/* Strict 3-Zone Top Bar */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#D4E2D8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Zone 1: Single-line Brand */}
           <Link
             to="/"
-            className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-lg"
+            className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-lg"
           >
             <img
               src={SCHOOL_LOGO_URL}
               alt={`${settings.schoolName} crest`}
-              className="w-10 h-10 rounded-full object-cover border border-[#D4E2D8] bg-white shrink-0"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-[#D4E2D8] bg-white shrink-0"
               referrerPolicy="no-referrer"
             />
-            <span className="font-serif text-base sm:text-lg font-bold tracking-tight text-[#0B3B20] whitespace-nowrap">
+            <span className="font-serif text-[clamp(0.72rem,2.7vw,1.125rem)] leading-tight font-bold tracking-tight text-[#0B3B20] min-w-0 whitespace-normal sm:whitespace-nowrap">
               {settings.schoolName}
             </span>
           </Link>
@@ -174,7 +174,7 @@ export function Layout() {
           </nav>
 
           {/* Zone 3: Primary CTA + Mobile Toggle */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <Link
               to="/admissions"
               className="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#15803D] text-white text-sm font-semibold hover:bg-[#0B3B20] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#15803D]"
@@ -186,7 +186,7 @@ export function Layout() {
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#D4E2D8] text-[#0B3B20] hover:bg-[#EFF5F0] transition-colors"
+              className="lg:hidden relative z-[60] inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#D4E2D8] bg-white text-[#0B3B20] shrink-0 hover:bg-[#EFF5F0] transition-colors"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -197,7 +197,7 @@ export function Layout() {
         {mobileOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="lg:hidden border-t border-[#D4E2D8] bg-white px-4 py-4 space-y-1 max-h-[80vh] overflow-y-auto"
+            className="lg:hidden absolute left-0 right-0 top-full z-50 border-t border-[#D4E2D8] bg-white px-4 py-4 space-y-1 max-h-[80vh] overflow-y-auto shadow-xl"
           >
             {[
               { label: 'Home', to: '/' },
