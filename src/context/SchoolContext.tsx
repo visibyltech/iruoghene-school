@@ -106,7 +106,18 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
       settingsRef,
       (snap) => {
         if (snap.exists()) {
-          setSettings(snap.data() as SchoolSettings);
+          setSettings({
+            ...DEFAULT_SCHOOL_SETTINGS,
+            ...(snap.data() as Partial<SchoolSettings>),
+            // Keep verified public identity and contact details consistent site-wide.
+            schoolName: DEFAULT_SCHOOL_SETTINGS.schoolName,
+            motto: DEFAULT_SCHOOL_SETTINGS.motto,
+            address: DEFAULT_SCHOOL_SETTINGS.address,
+            phone: DEFAULT_SCHOOL_SETTINGS.phone,
+            email: DEFAULT_SCHOOL_SETTINGS.email,
+            admissionsEmail: DEFAULT_SCHOOL_SETTINGS.admissionsEmail,
+            officeHours: DEFAULT_SCHOOL_SETTINGS.officeHours,
+          });
         } else {
           setSettings(DEFAULT_SCHOOL_SETTINGS);
         }
