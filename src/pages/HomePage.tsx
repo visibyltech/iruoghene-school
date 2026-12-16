@@ -40,14 +40,14 @@ export function HomePage() {
   const featuredNews = newsArticles.slice(0, 3);
 
   return (
-    <div>
+    <div className="w-full min-w-0 max-w-full">
       <PageHead
         title="Home"
         description={`${settings.schoolName} (${settings.motto}) — Nurturing Nursery, Primary, and Secondary excellence in Nigeria.`}
       />
 
       {/* Compact hero with an automatic, control-free photographic slideshow */}
-      <section className="relative isolate overflow-hidden bg-[#0B3B20] text-white">
+      <section className="relative isolate w-full min-w-0 overflow-hidden bg-[#0B3B20] text-white">
         {(() => {
           const slides = [
             SCHOOL_IMAGES.heroCampus,
