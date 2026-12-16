@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
   onAuthStateChanged,
-  signInWithPopup,
+  signInWithEmailAndPassword,
   signOut,
   type User,
 } from 'firebase/auth';
@@ -24,7 +24,6 @@ import {
   OperationType,
   auth,
   db,
-  googleProvider,
   handleFirestoreError,
 } from '../lib/firebase';
 import type { GalleryPhoto, NewsArticle, SchoolSettings } from '../types/school';
@@ -44,7 +43,7 @@ interface SchoolContextValue {
   authReady: boolean;
   isAdmin: boolean;
   adminCheckLoading: boolean;
-  signInWithGoogle: () => Promise<void>;
+  signInWithEmail: (email: string, password: string) => Promise<void>;
   signOutUser: () => Promise<void>;
   refreshPublicContent: () => void;
 }
@@ -180,8 +179,8 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
     return unsubscribe;
   }, [refreshTick]);
 
-  const signInWithGoogle = useCallback(async () => {
-    await signInWithPopup(auth, googleProvider);
+  const signInWithEmail = useCallback(async (email: string, password: string) => {
+    await signInWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
   }, []);
 
   const signOutUser = useCallback(async () => {
@@ -213,7 +212,7 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
         authReady,
         isAdmin,
         adminCheckLoading,
-        signInWithGoogle,
+        signInWithEmail,
         signOutUser,
         refreshPublicContent,
       }}
