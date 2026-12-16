@@ -12,7 +12,7 @@ const SCHOOL_SUBPAGES = [
 ];
 
 export function Layout() {
-  const { settings } = useSchool();
+  const { settings, isAdmin, adminCheckLoading } = useSchool();
   const location = useLocation();
   const [schoolsOpen, setSchoolsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -210,7 +210,6 @@ export function Layout() {
               { label: 'School Gallery', to: '/gallery' },
               { label: 'News and Events', to: '/news' },
               { label: 'Contact Us', to: '/contact' },
-              { label: 'Admin Portal', to: '/admin' },
             ].map((item) => (
               <NavLink
                 key={item.to}
@@ -226,6 +225,14 @@ export function Layout() {
                 {item.label}
               </NavLink>
             ))}
+            {isAdmin && !adminCheckLoading && (
+              <NavLink
+                to="/admin"
+                className={({ isActive }) => `block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive ? 'bg-[#EFF5F0] text-[#0B3B20] font-semibold' : 'text-[#33473A] hover:bg-[#F8FAF8]'}`}
+              >
+                Admin Dashboard
+              </NavLink>
+            )}
           </nav>
         )}
       </header>
