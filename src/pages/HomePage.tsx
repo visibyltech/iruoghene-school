@@ -1,9 +1,38 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Calendar, Compass, GraduationCap, ShieldCheck } from 'lucide-react';
 import { SCHOOL_IMAGES, SCHOOL_LOGO_URL } from '../data/demoContent';
 import { useSchool } from '../context/SchoolContext';
 import { PageHead } from '../components/PageHead';
 import { SafeImage } from '../components/SafeImage';
+
+function HeroSlideshow({ slides }: { slides: string[] }) {
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    if (slides.length < 2) return;
+    const timer = window.setInterval(() => {
+      setActive((current) => (current + 1) % slides.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [slides.length]);
+
+  return (
+    <div className="absolute inset-0 -z-10" aria-hidden="true">
+      {slides.map((src, index) => (
+        <img
+          key={src}
+          src={src}
+          alt=""
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms] ease-in-out ${index === active ? 'opacity-100' : 'opacity-0'}`}
+          style={{ objectPosition: 'center 35%' }}
+          loading={index === 0 ? 'eager' : 'lazy'}
+        />
+      ))}
+      <div className="absolute inset-0 bg-[#062815]/75" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#062815]/90 via-[#062815]/65 to-[#062815]/35" />
+    </div>
+  );
+}
 
 export function HomePage() {
   const { settings, galleryPhotos, newsArticles } = useSchool();
@@ -17,119 +46,52 @@ export function HomePage() {
         description={`${settings.schoolName} (${settings.motto}) — Nurturing Nursery, Primary, and Secondary excellence in Nigeria.`}
       />
 
-      {/* Hero Section */}
-      <section className="bg-[#0B3B20] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            <div className="lg:col-span-6 flex flex-col justify-center">
-              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#A7F3D0] font-semibold mb-4">
-                <span>Nursery</span>
-                <span aria-hidden="true">&middot;</span>
-                <span>Primary</span>
-                <span aria-hidden="true">&middot;</span>
-                <span>Secondary</span>
-              </div>
-
-              <h1 className="font-serif text-[clamp(2.25rem,4vw,3.5rem)] font-semibold leading-[1.08] tracking-tight text-white max-w-xl mb-5">
-                Academic Excellence Rooted in Faith and Discipline.
-              </h1>
-
-              <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl mb-8">
-                Guided by our motto <strong className="text-white font-semibold">&ldquo;{settings.motto}&rdquo;</strong>, {settings.schoolName} delivers a holistic Nigerian education that builds strong intellectual foundations, moral integrity, and lifelong curiosity.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4">
-                <Link
-                  to="/admissions"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#16A34A] text-white text-sm font-semibold hover:bg-[#15803D] transition-colors duration-150 whitespace-nowrap shrink-0"
-                >
-                  <span>Apply for Admission</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  to="/admissions?tab=status"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-white/25 text-white text-sm font-medium hover:bg-white/10 transition-colors duration-150 whitespace-nowrap shrink-0"
-                >
-                  <span>Check Application Status</span>
-                </Link>
-              </div>
+      {/* Compact hero with an automatic, control-free photographic slideshow */}
+      <section className="relative isolate overflow-hidden bg-[#0B3B20] text-white">
+        {(() => {
+          const slides = [
+            SCHOOL_IMAGES.heroCampus,
+            SCHOOL_IMAGES.nurseryClassroom,
+            SCHOOL_IMAGES.primaryScience,
+            SCHOOL_IMAGES.secondaryStem,
+            SCHOOL_IMAGES.culturalDay,
+            SCHOOL_IMAGES.interhouseSports,
+          ];
+          return <HeroSlideshow slides={slides} />;
+        })()}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#A7F3D0] font-semibold mb-3">
+              <span>Nursery</span><span aria-hidden="true">&middot;</span>
+              <span>Primary</span><span aria-hidden="true">&middot;</span>
+              <span>Secondary</span>
             </div>
-
-            <div className="lg:col-span-6">
-              <div className="relative h-72 sm:h-96 lg:h-full min-h-[340px] rounded-2xl overflow-hidden border border-white/15 bg-[#062815]">
-                <SafeImage
-                  src={SCHOOL_IMAGES.heroCampus}
-                  alt="Students in green and white school uniforms walking across the campus courtyard at Irugene Demonstration School"
-                  className="w-full h-full object-cover"
-                  objectPosition="center 25%"
-                  fallbackTitle={settings.schoolName}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#062815]/80 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-4 text-white">
-                  <div className="flex items-center gap-3">
-                    <img
-                      src={SCHOOL_LOGO_URL}
-                      alt={`${settings.schoolName} official crest`}
-                      className="w-11 h-11 rounded-full object-cover bg-white border border-white/30 shrink-0"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div>
-                      <p className="font-serif text-sm font-semibold leading-snug">
-                        {settings.schoolName}
-                      </p>
-                      <p className="text-xs text-[#A7F3D0] tracking-wider uppercase">
-                        {settings.motto}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="hidden sm:inline text-xs font-mono tabular-nums text-white/85">
-                    Session {settings.academicSession}
-                  </span>
-                </div>
-              </div>
+            <h1 className="font-serif text-[clamp(2rem,5.2vw,4rem)] font-semibold leading-[1.06] tracking-tight text-white max-w-3xl mb-4">
+              Academic Excellence Rooted in Faith and Discipline.
+            </h1>
+            <p className="text-sm sm:text-base lg:text-lg text-white/90 leading-relaxed max-w-2xl mb-6">
+              Guided by our motto <strong className="text-white font-semibold">&ldquo;{settings.motto}&rdquo;</strong>, {settings.schoolName} delivers a holistic Nigerian education that builds strong intellectual foundations, moral integrity, and lifelong curiosity.
+            </p>
+            <div className="grid grid-cols-2 gap-3 max-w-xl">
+              <Link
+                to="/admissions"
+                className="min-h-12 inline-flex items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-lg bg-[#16A34A] text-white text-xs sm:text-sm font-semibold text-center hover:bg-[#15803D] transition-colors duration-150"
+              >
+                <span>Apply for Admission</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/admissions?tab=status"
+                className="min-h-12 inline-flex items-center justify-center px-3 sm:px-5 py-3 rounded-lg border border-white/45 bg-white/10 text-white text-xs sm:text-sm font-semibold text-center hover:bg-white/20 transition-colors duration-150"
+              >
+                <span>Check Application Status</span>
+              </Link>
             </div>
-          </div>
-        </div>
-
-        {/* Full-Width Key Pillars Strip */}
-        <div className="border-t border-white/15 bg-[#082E18]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="border-r border-white/10 pr-4 last:border-r-0">
-                <div className="text-xs uppercase tracking-widest text-[#A7F3D0] mb-1">
-                  Early Years
-                </div>
-                <div className="font-serif text-lg font-semibold text-white">
-                  Creche &amp; Nursery
-                </div>
-                <p className="text-xs text-white/75 mt-1">Ages 2–5 · Montessori &amp; Phonics</p>
-              </div>
-              <div className="lg:border-r border-white/10 pr-4">
-                <div className="text-xs uppercase tracking-widest text-[#A7F3D0] mb-1">
-                  Foundation
-                </div>
-                <div className="font-serif text-lg font-semibold text-white">
-                  Primary 1 to 6
-                </div>
-                <p className="text-xs text-white/75 mt-1">Ages 6–11 · Literacy, STEM &amp; Character</p>
-              </div>
-              <div className="border-r border-white/10 pr-4">
-                <div className="text-xs uppercase tracking-widest text-[#A7F3D0] mb-1">
-                  College
-                </div>
-                <div className="font-serif text-lg font-semibold text-white">
-                  JSS 1–3 &amp; SSS 1–3
-                </div>
-                <p className="text-xs text-white/75 mt-1">BECE, WAEC &amp; NECO Readiness</p>
-              </div>
+            <div className="mt-7 flex items-center gap-3">
+              <img src={SCHOOL_LOGO_URL} alt="" className="w-10 h-10 rounded-full object-cover bg-white border border-white/40" />
               <div>
-                <div className="text-xs uppercase tracking-widest text-[#A7F3D0] mb-1">
-                  Online Application
-                </div>
-                <div className="font-mono text-lg font-semibold text-white tabular-nums">
-                  &#8358;{settings.admissionFeeNgn.toLocaleString('en-NG')} Form Fee
-                </div>
-                <p className="text-xs text-white/75 mt-1">Instant Reference &amp; Status Tracking</p>
+                <p className="font-serif text-sm font-semibold">{settings.schoolName}</p>
+                <p className="text-[10px] uppercase tracking-[0.16em] text-[#A7F3D0]">{settings.motto}</p>
               </div>
             </div>
           </div>
