@@ -86,9 +86,6 @@ export function HomePage() {
               >
                 <span>Check Application Status</span>
               </Link>
-       </Link>
-            </div>
-      </div>
             </div>
           </div>
         </div>
