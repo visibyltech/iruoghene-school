@@ -59,45 +59,36 @@ export function HomePage() {
           ];
           return <HeroSlideshow slides={slides} />;
         })()}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
           <div className="max-w-3xl">
             <div className="flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#A7F3D0] font-semibold mb-3">
               <span>Nursery</span><span aria-hidden="true">&middot;</span>
               <span>Primary</span><span aria-hidden="true">&middot;</span>
               <span>Secondary</span>
             </div>
-            <h1 className="font-serif text-[clamp(2rem,5.2vw,4rem)] font-semibold leading-[1.06] tracking-tight text-white max-w-3xl mb-4">
+            <h1 className="font-serif text-[clamp(1.8rem,4.5vw,3.5rem)] font-semibold leading-[1.04] tracking-tight text-white max-w-3xl mb-3">
               Academic Excellence Rooted in Faith and Discipline.
             </h1>
-            <p className="text-sm sm:text-base lg:text-lg text-white/90 leading-relaxed max-w-2xl mb-6">
+            <p className="text-sm sm:text-base lg:text-lg text-white/90 leading-relaxed max-w-2xl mb-4">
               Guided by our motto <strong className="text-white font-semibold">&ldquo;{settings.motto}&rdquo;</strong>, {settings.schoolName} delivers a holistic Nigerian education that builds strong intellectual foundations, moral integrity, and lifelong curiosity.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3 max-w-3xl">
               <Link
                 to="/admissions"
-                className="min-h-12 inline-flex items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-lg bg-[#16A34A] text-white text-xs sm:text-sm font-semibold text-center hover:bg-[#15803D] transition-colors duration-150"
+                className="min-h-11 inline-flex items-center justify-center gap-1.5 px-2 sm:px-5 py-2.5 rounded-lg bg-[#16A34A] text-white text-[11px] sm:text-sm font-semibold text-center hover:bg-[#15803D] transition-colors duration-150"
               >
                 <span>Apply for Admission</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Link>
               <Link
                 to="/admissions?tab=status"
-                className="min-h-12 inline-flex items-center justify-center px-3 sm:px-5 py-3 rounded-lg border border-white/45 bg-white/10 text-white text-xs sm:text-sm font-semibold text-center hover:bg-white/20 transition-colors duration-150"
+                className="min-h-11 inline-flex items-center justify-center px-2 sm:px-5 py-2.5 rounded-lg border border-white/45 bg-white/10 text-white text-[11px] sm:text-sm font-semibold text-center hover:bg-white/20 transition-colors duration-150"
               >
                 <span>Check Application Status</span>
               </Link>
-              <Link to="/check-result" className="min-h-12 inline-flex items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-lg bg-white text-[#0B3B20] text-xs sm:text-sm font-bold text-center hover:bg-[#E7F5EA] transition-colors duration-150 shadow-lg">
-                <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Check Student Result</span>
-                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </Link>
+       </Link>
             </div>
-            <div className="mt-7 flex items-center gap-3">
-              <img src={SCHOOL_LOGO_URL} alt="" className="w-10 h-10 rounded-full object-cover bg-white border border-white/40" />
-              <div>
-                <p className="font-serif text-sm font-semibold">{settings.schoolName}</p>
-                <p className="text-[10px] uppercase tracking-[0.16em] text-[#A7F3D0]">{settings.motto}</p>
-              </div>
+      </div>
             </div>
           </div>
         </div>
