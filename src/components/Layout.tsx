@@ -207,6 +207,7 @@ export function Layout() {
               { label: 'Secondary School', to: '/secondary' },
               { label: 'Academics', to: '/academics' },
               { label: 'Admissions', to: '/admissions' },
+              { label: 'Check Student Result', to: '/check-result' },
               { label: 'School Gallery', to: '/gallery' },
               { label: 'News and Events', to: '/news' },
               { label: 'Contact Us', to: '/contact' },
