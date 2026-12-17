@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { getDoc, doc } from 'firebase/firestore';
 import { GraduationCap, Search, ShieldCheck, Printer, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -25,7 +25,7 @@ export function ResultPortalPage() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  async function checkResult(e: React.FormEvent) {
+  async function checkResult(e: FormEvent) {
     e.preventDefault();
     setError('');
     setResult(null);
