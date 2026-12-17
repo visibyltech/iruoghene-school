@@ -12,8 +12,7 @@ interface PublicResult {
   className: string;
   session: string;
   term: string;
-  subjects: Array<{ subject: string; ca1: number; ca2: number; exam: number; total: number; grade: string; remark: string }>;
-  publishedAt?: unknown;
+  results: Array<{ session: string; term: string; subjects: Array<{ subject: string; ca1: number; ca2: number; exam: number; total: number; grade: string; remark: string }> }>;
 }
 
 const resultDocumentId = (studentId: string) => studentId.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '_');
@@ -38,12 +37,13 @@ export function ResultPortalPage() {
         return;
       }
       const data = snap.data() as PublicResult;
-      const subjects = data.subjects.filter(row => (!session || data.session === session) && (!term || data.term === term));
-      if (!subjects.length) {
+      const matchingResults = (data.results || []).filter(row => (!session || row.session === session) && (!term || row.term === term));
+      const selectedResult = matchingResults[matchingResults.length - 1];
+      if (!selectedResult?.subjects?.length) {
         setError('There is no published result for the selected session and term yet.');
         return;
       }
-      setResult({ ...data, subjects });
+      setResult({ ...data, results: [selectedResult] });
     } catch {
       setError('Unable to retrieve your result right now. Please check your internet connection and try again.');
     } finally {
@@ -78,7 +78,7 @@ export function ResultPortalPage() {
           {error && <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{error}</p>}
           {result && <section className="mt-7 rounded-2xl border border-[#CFE0D4] overflow-hidden">
             <div className="flex flex-wrap items-start justify-between gap-4 bg-[#EDF7F0] p-5"><div><p className="text-xs font-bold uppercase tracking-wide text-[#267044]">Official Published Report</p><h2 className="mt-1 text-xl font-bold text-[#0B3B20]">{result.studentName}</h2><p className="mt-1 text-sm text-[#4F6C58]">{result.studentIdNumber} · {result.className}</p></div><button onClick={()=>window.print()} className="inline-flex items-center gap-2 rounded-lg border border-[#B8D5C0] bg-white px-3 py-2 text-xs font-bold text-[#176438]"><Printer className="h-4 w-4"/> Print</button></div>
-            <div className="p-5"><p className="mb-4 text-sm font-semibold text-[#173B24]">{result.session} · {result.term}</p><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead className="border-b bg-[#F8FBF9] text-xs text-[#577260]"><tr><th className="p-3">Subject</th><th className="p-3 text-center">CA 1</th><th className="p-3 text-center">CA 2</th><th className="p-3 text-center">Exam</th><th className="p-3 text-center">Total</th><th className="p-3 text-center">Grade</th></tr></thead><tbody>{result.subjects.map((row,i)=><tr key={row.subject+i} className="border-b last:border-0"><td className="p-3 font-medium">{row.subject}</td><td className="p-3 text-center">{row.ca1}</td><td className="p-3 text-center">{row.ca2}</td><td className="p-3 text-center">{row.exam}</td><td className="p-3 text-center font-bold">{row.total}</td><td className="p-3 text-center font-bold text-[#176438]">{row.grade}</td></tr>)}</tbody></table></div><p className="mt-4 flex items-center gap-2 text-xs text-[#577260]"><ShieldCheck className="h-4 w-4"/> Only results approved and published by the school are displayed.</p></div>
+            <div className="p-5"><p className="mb-4 text-sm font-semibold text-[#173B24]">{result.results[0].session} · {result.results[0].term}</p><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead className="border-b bg-[#F8FBF9] text-xs text-[#577260]"><tr><th className="p-3">Subject</th><th className="p-3 text-center">CA 1</th><th className="p-3 text-center">CA 2</th><th className="p-3 text-center">Exam</th><th className="p-3 text-center">Total</th><th className="p-3 text-center">Grade</th></tr></thead><tbody>{result.results[0].subjects.map((row,i)=><tr key={row.subject+i} className="border-b last:border-0"><td className="p-3 font-medium">{row.subject}</td><td className="p-3 text-center">{row.ca1}</td><td className="p-3 text-center">{row.ca2}</td><td className="p-3 text-center">{row.exam}</td><td className="p-3 text-center font-bold">{row.total}</td><td className="p-3 text-center font-bold text-[#176438]">{row.grade}</td></tr>)}</tbody></table></div><p className="mt-4 flex items-center gap-2 text-xs text-[#577260]"><ShieldCheck className="h-4 w-4"/> Only results approved and published by the school are displayed.</p></div>
           </section>}
         </div>
       </div>
