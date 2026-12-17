@@ -72,7 +72,7 @@ export function HomePage() {
             <p className="text-sm sm:text-base lg:text-lg text-white/90 leading-relaxed max-w-2xl mb-6">
               Guided by our motto <strong className="text-white font-semibold">&ldquo;{settings.motto}&rdquo;</strong>, {settings.schoolName} delivers a holistic Nigerian education that builds strong intellectual foundations, moral integrity, and lifelong curiosity.
             </p>
-            <div className="grid grid-cols-2 gap-3 max-w-xl">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl">
               <Link
                 to="/admissions"
                 className="min-h-12 inline-flex items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-lg bg-[#16A34A] text-white text-xs sm:text-sm font-semibold text-center hover:bg-[#15803D] transition-colors duration-150"
@@ -85,6 +85,12 @@ export function HomePage() {
                 className="min-h-12 inline-flex items-center justify-center px-3 sm:px-5 py-3 rounded-lg border border-white/45 bg-white/10 text-white text-xs sm:text-sm font-semibold text-center hover:bg-white/20 transition-colors duration-150"
               >
                 <span>Check Application Status</span>
+              </Link>
+            </div>
+            <Link to="/check-result" className="min-h-12 inline-flex items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-lg bg-white text-[#0B3B20] text-xs sm:text-sm font-bold text-center hover:bg-[#E7F5EA] transition-colors duration-150 shadow-lg">
+                <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Check Student Result</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Link>
             </div>
             <div className="mt-7 flex items-center gap-3">
