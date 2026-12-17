@@ -67,6 +67,7 @@ export function AdminPage() {
   const [authError, setAuthError] = useState('');
   const [loginEmail, setLoginEmail] = useState('iruoghenedemonstrationschool@gmail.com');
   const [loginPassword, setLoginPassword] = useState('');
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [signingIn, setSigningIn] = useState(false);
 
   if (!authReady || adminCheckLoading) {
@@ -123,9 +124,10 @@ export function AdminPage() {
             </label>
             <label className="block text-sm font-medium text-[#0B3B20]">
               Password
-              <input type="password" autoComplete="current-password" required value={loginPassword}
+              <input type={showLoginPassword ? "text" : "password"} autoComplete="current-password" required value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-[#D4E2D8] px-3 py-3 text-sm" />
+              <button type="button" onClick={() => setShowLoginPassword((v) => !v)} className="mt-2 text-xs font-semibold text-[#15803D] underline">{showLoginPassword ? "Hide password" : "Show password"}</button>
             </label>
             <button type="submit" disabled={signingIn}
               className="w-full py-3 px-5 rounded-lg bg-[#0B3B20] text-white text-sm font-semibold hover:bg-[#15803D] disabled:opacity-60 transition-colors cursor-pointer">
