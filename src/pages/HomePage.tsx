@@ -86,8 +86,7 @@ export function HomePage() {
               >
                 <span>Check Application Status</span>
               </Link>
-            </div>
-            <Link to="/check-result" className="min-h-12 inline-flex items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-lg bg-white text-[#0B3B20] text-xs sm:text-sm font-bold text-center hover:bg-[#E7F5EA] transition-colors duration-150 shadow-lg">
+              <Link to="/check-result" className="min-h-12 inline-flex items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-lg bg-white text-[#0B3B20] text-xs sm:text-sm font-bold text-center hover:bg-[#E7F5EA] transition-colors duration-150 shadow-lg">
                 <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Check Student Result</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
